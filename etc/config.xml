@@ -1,0 +1,22 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <rcszilla_sms>
+            <general>
+                <api_token></api_token>
+                <channel>sms</channel>
+                <status>0</status>
+            </general>
+            <newcustomer>
+                <active>0</active>
+                <message>Welcome to {store_name}, {first_name}! Thank you for registering. Start shopping: {store_url}</message>
+            </newcustomer>
+            <admin>
+                <phone></phone>
+                <order_active>0</order_active>
+                <order_message>New order #{order_id} placed by {first_name} {last_name} ({telephone}). Total: {order_total}.</order_message>
+            </admin>
+        </rcszilla_sms>
+    </default>
+</config>

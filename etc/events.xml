@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Event/etc/events.xsd">
+    <!-- Order status change -->
+    <event name="sales_order_status_history_save_after">
+        <observer name="rcszilla_order_status" instance="RCSZilla\Sms\Observer\OrderStatusObserver"/>
+    </event>
+    <!-- New customer registration -->
+    <event name="customer_register_success">
+        <observer name="rcszilla_customer_register" instance="RCSZilla\Sms\Observer\CustomerRegisterObserver"/>
+    </event>
+</config>

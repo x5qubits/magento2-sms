@@ -1,0 +1,105 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="rcszilla" translate="label" sortOrder="200">
+            <label>RCSZilla</label>
+        </tab>
+        <section id="rcszilla_sms" translate="label" sortOrder="100" showInDefault="1" showInWebsite="1" showInStore="1">
+            <label>SMS / WhatsApp Notifications</label>
+            <tab>rcszilla</tab>
+            <resource>RCSZilla_Sms::config</resource>
+
+            <group id="general" translate="label" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <field id="api_token" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>API Token</label>
+                    <comment>Device API token from your RCSZilla account (Settings > Devices > QR / Token)</comment>
+                </field>
+                <field id="channel" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Default Channel</label>
+                    <source_model>RCSZilla\Sms\Model\Config\Source\Channel</source_model>
+                </field>
+                <field id="status" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Module Status</label>
+                    <source_model>Magento\Config\Model\Config\Source\Enabledisable</source_model>
+                </field>
+            </group>
+
+            <group id="order_status" translate="label" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Order Status Notifications</label>
+                <comment>Variables: {order_id}, {order_date}, {order_total}, {first_name}, {last_name}, {order_status}, {store_name}, {store_url}</comment>
+                <field id="pending_active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pending - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="pending_message" translate="label" type="textarea" sortOrder="11" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Pending - Message Template</label>
+                </field>
+                <field id="processing_active" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Processing - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="processing_message" translate="label" type="textarea" sortOrder="21" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Processing - Message Template</label>
+                </field>
+                <field id="complete_active" translate="label" type="select" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Complete - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="complete_message" translate="label" type="textarea" sortOrder="31" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Complete - Message Template</label>
+                </field>
+                <field id="canceled_active" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Canceled - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="canceled_message" translate="label" type="textarea" sortOrder="41" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Canceled - Message Template</label>
+                </field>
+                <field id="holded_active" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>On Hold - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="holded_message" translate="label" type="textarea" sortOrder="51" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>On Hold - Message Template</label>
+                </field>
+                <field id="closed_active" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Closed - Send SMS</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="closed_message" translate="label" type="textarea" sortOrder="61" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Closed - Message Template</label>
+                </field>
+            </group>
+
+            <group id="newcustomer" translate="label" sortOrder="40" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>New Customer Welcome</label>
+                <comment>Variables: {first_name}, {last_name}, {email}, {store_name}, {store_url}</comment>
+                <field id="active" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send Welcome SMS on Registration</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="message" translate="label" type="textarea" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message Template</label>
+                </field>
+            </group>
+
+            <group id="admin" translate="label" sortOrder="50" showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Admin Alerts</label>
+                <comment>Variables: {order_id}, {order_total}, {first_name}, {last_name}, {telephone}, {store_name}</comment>
+                <field id="phone" translate="label comment" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Admin Phone Number</label>
+                    <comment>Phone number to receive admin order alerts.</comment>
+                </field>
+                <field id="order_active" translate="label" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Alert Admin on New Order</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="order_message" translate="label" type="textarea" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message Template</label>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
